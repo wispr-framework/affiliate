@@ -1,0 +1,16 @@
+{
+    "name": "wispr/affiliate",
+    "description": "Rewrite outbound shop links with your affiliate identifiers, at render time, from one config file.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wispr\\Affiliate\\": "src/"
+        }
+    },
+    "minimum-stability": "alpha",
+    "prefer-stable": true
+}
