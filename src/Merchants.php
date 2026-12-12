@@ -63,10 +63,10 @@ final class Merchants
                 );
             }
 
-            if ($kind === 'param' && (!isset($spec['param'], $spec['value']))) {
+            if ($kind === 'param' && (!isset($spec['param']) || !isset($spec['value']) || (string) $spec['value'] === '')) {
                 throw new AffiliateError(
                     'E_AFFILIATE_CONFIG',
-                    "A param merchant needs a param name and a value ({$domain}).",
+                    "A param merchant needs a param name and a non-empty value ({$domain}).",
                 );
             }
 

@@ -82,6 +82,7 @@ $h->throws('an unknown key is refused', fn () => Merchants::fromArray(['merchant
 $h->throws('an unknown kind is refused', fn () => Merchants::fromArray(['merchants' => ['a.fr' => ['kind' => 'magic']]]), AffiliateError::class, 'E_AFFILIATE_CONFIG');
 $h->throws('a param merchant without a value is refused', fn () => Merchants::fromArray(['merchants' => ['a.fr' => ['kind' => 'param', 'param' => 'tag']]]), AffiliateError::class, 'E_AFFILIATE_CONFIG');
 $h->throws('a wrap merchant without a template is refused', fn () => Merchants::fromArray(['merchants' => ['a.fr' => ['kind' => 'wrap']]]), AffiliateError::class, 'E_AFFILIATE_CONFIG');
+$h->throws('an empty tag is refused rather than emitted', fn () => Merchants::fromArray(['merchants' => ['a.fr' => ['kind' => 'param', 'param' => 'tag', 'value' => '']]]), AffiliateError::class, 'E_AFFILIATE_CONFIG');
 
 echo "\nASIN\n";
 
